@@ -7,6 +7,7 @@
 **Current state:** `D:\claude\ai-test` has `hello.js`, an untracked `requirements.md`, and git on `main` tracking the private repo `levbalint/ai-test`. Tools available: Node 26.15, npm 11.21, git 2.56 and gh 2.108, all signed in.
 
 **Decisions so far:**
+
 - **Hosting:** make the repo public and deploy free on GitHub Pages.
 - **Terminal commands:** I run tests, lint, type checks, builds and the dev server freely. I ask before installing packages, deleting files, committing or pushing.
 - **Allocation goal:** you want the exact target (for example 40/40/20) after buying. When that's possible, the engine hits it. When it isn't (whole shares, or an ETF already overweight), it picks the purchase with the smallest **sum of squared gaps**. That measure makes one big miss count more than several small ones. Leftover cash is the tie-breaker: the less, the better.
@@ -26,6 +27,7 @@ Your example works out exactly. The portfolio is 2,000,000 HUF and you add 200,0
 9. **Docs:** `requirements.md` moves to `docs/requirements.md`, as §11 says, and `hello.js` is deleted.
 
 **Technical risks:**
+
 - **Exact optimum with whole shares.** Finding the true best mix of whole shares is a hard search in general, which is why a simple proportional split isn't enough (§5.4). I'll limit the search and check it against a brute-force solver in the tests.
 - **Floating-point rounding could push a result over budget.** I'll round costs up to the currency's smallest unit, so the budget check stays safe.
 - **Charts library size.** Recharts adds about 100 KB, which is acceptable here.
@@ -83,17 +85,17 @@ docs/          requirements.md, calculation-engine.md
 
 ## Milestones (each one ends with tests, lint and type checks passing, then I propose a commit for your approval)
 
-| # | Milestone | How we verify it |
-|---|---|---|
-| M0 | **First step:** save this plan as `docs/implementation-plan.md` in the project. Then housekeeping: move requirements to `docs/`, delete `hello.js`, add `.gitignore`, make the repo public | The plan file is in `docs/`, `git status` is clean, and `gh repo view` shows PUBLIC |
-| M1 | Scaffold: Vite React TS (strict), Tailwind, ESLint, Prettier, Vitest + RTL, Playwright (Chromium), npm scripts (`dev`, `build`, `test`, `test:e2e`, `lint`, `typecheck`, `format`), first CLAUDE.md and README | Placeholder page shows, and all scripts pass, including one sample e2e test |
-| M2 | Domain: types, currencies, exchange rates and cross rates, value and allocation math, validation | Unit tests |
-| M3 | Engine: ideal split, search, fill, brute-force tests, §4 example; `docs/calculation-engine.md` | Unit and random-comparison tests |
-| M4 | State and storage: reducer, autosave, versioned format, migration, handling of bad data, reset | Unit tests |
-| M5 | Input UI: holdings, currencies and rates, investment amount, validation messages, empty state | Component tests and manual check in the browser |
-| M6 | Results UI: recommendations, summary cards, charts | Component tests and manual check |
-| M7 | E2E journeys from §9.3, responsive and accessibility pass (keyboard, contrast) | Playwright tests, phone-size check |
-| M8 | Deploy: GitHub Actions Pages workflow, `base: '/ai-test/'`, README deploy section, final doc sync | Live URL works, and the §13 checklist is reviewed |
+| #   | Milestone                                                                                                                                                                                                      | How we verify it                                                                    |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| M0  | **First step:** save this plan as `docs/implementation-plan.md` in the project. Then housekeeping: move requirements to `docs/`, delete `hello.js`, add `.gitignore`, make the repo public                     | The plan file is in `docs/`, `git status` is clean, and `gh repo view` shows PUBLIC |
+| M1  | Scaffold: Vite React TS (strict), Tailwind, ESLint, Prettier, Vitest + RTL, Playwright (Chromium), npm scripts (`dev`, `build`, `test`, `test:e2e`, `lint`, `typecheck`, `format`), first CLAUDE.md and README | Placeholder page shows, and all scripts pass, including one sample e2e test         |
+| M2  | Domain: types, currencies, exchange rates and cross rates, value and allocation math, validation                                                                                                               | Unit tests                                                                          |
+| M3  | Engine: ideal split, search, fill, brute-force tests, §4 example; `docs/calculation-engine.md`                                                                                                                 | Unit and random-comparison tests                                                    |
+| M4  | State and storage: reducer, autosave, versioned format, migration, handling of bad data, reset                                                                                                                 | Unit tests                                                                          |
+| M5  | Input UI: holdings, currencies and rates, investment amount, validation messages, empty state                                                                                                                  | Component tests and manual check in the browser                                     |
+| M6  | Results UI: recommendations, summary cards, charts                                                                                                                                                             | Component tests and manual check                                                    |
+| M7  | E2E journeys from §9.3, responsive and accessibility pass (keyboard, contrast)                                                                                                                                 | Playwright tests, phone-size check                                                  |
+| M8  | Deploy: GitHub Actions Pages workflow, `base: '/ai-test/'`, README deploy section, final doc sync                                                                                                              | Live URL works, and the §13 checklist is reviewed                                   |
 
 ## Verification (end-to-end)
 
