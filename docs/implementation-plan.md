@@ -1,5 +1,17 @@
 # ETF Portfolio Calculator: Implementation Plan
 
+## Status
+
+All milestones M0–M8 are done (2026-12-22). The app is live at
+https://levbalint.github.io/ai-test/. Decisions made along the way:
+
+- **Invest all you can** (M3): a recommendation must be complete before it is optimized; see
+  [calculation-engine.md](calculation-engine.md).
+- **One card per ETF** on every screen size, instead of a table that becomes cards on phones (M5).
+- **Charts are loaded separately**, so the first page load stays small (M6).
+- **M8 was done before M7**, so the app was online before the final test pass.
+- `eslint-config-prettier` was left out: the machine's package security check blocked it (M1).
+
 ## Context
 
 [requirements.md](requirements.md) specifies a client-side React/TypeScript app. It tells you how to split a new deposit across your ETFs so that, after the purchases, the portfolio matches your target allocation (for example 40/40/20) as closely as possible. It never sells, never goes over budget, and respects whole-share and fractional-share limits and currency conversion. Section 14 asks for this plan before any code is written.

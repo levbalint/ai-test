@@ -8,8 +8,7 @@ It runs entirely in your browser. Your data stays in your browser's local storag
 
 **Live app:** https://levbalint.github.io/ai-test/
 
-> Status: MVP features complete; final test pass in progress. See
-> [docs/implementation-plan.md](docs/implementation-plan.md).
+> Status: MVP complete (December 2026). See [docs/implementation-plan.md](docs/implementation-plan.md).
 
 _This is a mathematical allocation tool, not financial advice._
 
@@ -44,6 +43,15 @@ npm run test:watch   # same, in watch mode
 npm run test:e2e     # end-to-end tests (Playwright, desktop and mobile)
 ```
 
+- Unit tests cover the calculation engine (including a brute-force optimality check), the
+  domain rules and storage. Component tests cover the screens.
+- End-to-end tests in [e2e/](e2e/) cover the main user journeys: building a portfolio, editing
+  and removing ETFs, foreign currencies, reloading, reset and keyboard-only use.
+
+```bash
+
+```
+
 ## Build
 
 ```bash
@@ -74,3 +82,4 @@ npm run preview      # opens http://localhost:4173/ai-test/
 
 - [Requirements](docs/requirements.md)
 - [Implementation plan](docs/implementation-plan.md)
+- [Calculation engine](docs/calculation-engine.md)

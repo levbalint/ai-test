@@ -57,7 +57,7 @@ export function RecommendationsTable({ rows, holdings, baseCurrency }: Props) {
                       {row.sharesToBuy === 1 ? 'share' : 'shares'}
                     </span>
                   ) : (
-                    <span className="text-slate-400">Nothing</span>
+                    <span className="text-slate-500">Nothing</span>
                   )}
                 </td>
                 <td className="py-3 pr-3 text-right">
@@ -73,7 +73,7 @@ export function RecommendationsTable({ rows, holdings, baseCurrency }: Props) {
                       )}
                     </>
                   ) : (
-                    <span className="text-slate-400">–</span>
+                    <span className="text-slate-500">–</span>
                   )}
                 </td>
                 <td className="hidden py-3 pr-3 text-right text-slate-600 sm:table-cell">
