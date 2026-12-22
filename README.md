@@ -6,7 +6,10 @@ your portfolio ends up as close as possible to your target, without selling anyt
 
 It runs entirely in your browser. Your data stays in your browser's local storage.
 
-> Status: early development. See [docs/implementation-plan.md](docs/implementation-plan.md).
+**Live app:** https://levbalint.github.io/ai-test/
+
+> Status: MVP features complete; final test pass in progress. See
+> [docs/implementation-plan.md](docs/implementation-plan.md).
 
 _This is a mathematical allocation tool, not financial advice._
 
@@ -50,8 +53,22 @@ npm run preview      # serve the production build locally
 
 ## Deployment
 
-The app will be deployed to GitHub Pages by a GitHub Actions workflow. Setup comes in a later
-milestone.
+The app is a static site hosted on **GitHub Pages**, free for public repositories.
+
+- Every push to `main` runs [.github/workflows/deploy.yml](.github/workflows/deploy.yml): it
+  installs dependencies, runs the type check, lint and unit tests, builds, and publishes `dist/`.
+  If any check fails, nothing is published and the live site stays as it was.
+- To publish without a code change, use **Actions → Deploy to GitHub Pages → Run workflow**.
+- Production builds use the base path `/ai-test/` (see `vite.config.ts`). If the repository is
+  renamed, change it there too.
+- One-time setup (already done): **Settings → Pages → Source: GitHub Actions**.
+
+To check a production build locally:
+
+```bash
+npm run build
+npm run preview      # opens http://localhost:4173/ai-test/
+```
 
 ## Documentation
 
