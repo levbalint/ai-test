@@ -77,3 +77,6 @@ e2e/           Playwright specs
 - `eslint-config-prettier` was blocked by the machine's package security check (flagged as malware) and
   is not used. The configs we use contain no formatting rules, so it isn't needed.
 - Vite `base` will be set to `/ai-test/` in M8 for GitHub Pages.
+- A fractional share count on a whole-share-only holding is a **warning**, not an error: brokers can
+  create fractions (dividend reinvestment, splits). New purchases still respect the whole-share rule.
+- Validation issues have a severity: `error` blocks the calculation, `warning` does not.
