@@ -17,6 +17,7 @@ Your example works out exactly. The portfolio is 2,000,000 HUF and you add 200,0
 ## Analysis: gaps and defaults I'll assume (tell me if any are wrong)
 
 1. **Leftover cash isn't part of the allocation.** Allocation percentages cover ETF holdings only.
+   _Update (M3, 2026-12-22): the engine must also **invest all it can**. A purchase is valid only if no further step fits, because otherwise the best score can mean leaving money unspent (75,000 HUF in the example). See [calculation-engine.md](calculation-engine.md)._
 2. **No fees or exchange spreads.** Conversion uses your entered rate, and fees stay out of scope, as Section 12 says.
 3. **The investment amount is entered in the base currency.** Rates are shown as `1 USD = [ ] HUF` (1 trading currency = X base currency). If you change the base currency, rates are recalculated through cross rates, so you don't have to re-enter them.
 4. **Fractional precision is a number of decimals from 0 to 6**, for example 3 means steps of 0.001 shares. Whole-share ETFs use a step of 1. Existing holdings can be fractional even if new buys must be whole shares, because brokers sometimes allow that.

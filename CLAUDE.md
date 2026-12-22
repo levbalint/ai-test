@@ -9,7 +9,7 @@ holdings so the portfolio ends up as close as possible to its target allocation.
 
 - Requirements: [docs/requirements.md](docs/requirements.md). Treat it as the source of truth, and don't edit it without asking.
 - Plan and milestones: [docs/implementation-plan.md](docs/implementation-plan.md)
-- Calculation rules: `docs/calculation-engine.md` (written in M3)
+- Calculation rules: [docs/calculation-engine.md](docs/calculation-engine.md)
 
 ## Stack
 
@@ -50,8 +50,10 @@ e2e/           Playwright specs
 
 ## Calculation rules (summary, see the plan for details)
 
-- Objective: minimize the sum of squared allocation gaps after buying; tie-break on less leftover cash.
+- **Invest all you can:** a purchase must be complete (no further step of any eligible ETF fits).
+- Among complete purchases: minimize the sum of squared allocation gaps; tie-break on less leftover cash.
 - Never sell, never go negative, never exceed the budget, respect whole-share and fractional precision.
+- Full description: [docs/calculation-engine.md](docs/calculation-engine.md). Keep it in sync with `src/engine/`.
 - Money is compared as integers in the base currency's minor unit. Costs are rounded **up** so the
   budget check can never be undercut by floating-point error. Shares are integers of the tradable step.
 - Leftover cash is not part of the allocation. No fees or FX spreads.
