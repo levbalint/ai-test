@@ -14,7 +14,7 @@ holdings so the portfolio ends up as close as possible to its target allocation.
 ## Stack
 
 React 19, TypeScript 6 (strict), Vite 8, Tailwind CSS 4 (`@tailwindcss/vite`), Vitest 5 + React
-Testing Library, Playwright (Chromium), ESLint 10 (flat config), Prettier, npm. Recharts is added in M6.
+Testing Library, Playwright (Chromium), ESLint 10 (flat config), Prettier, npm. Recharts 3 for charts.
 Hosting: GitHub Pages (public repo `levbalint/ai-test`).
 
 ## Commands
@@ -79,6 +79,11 @@ e2e/           Playwright specs
 - `eslint-config-prettier` was blocked by the machine's package security check (flagged as malware) and
   is not used. The configs we use contain no formatting rules, so it isn't needed.
 - Vite `base` will be set to `/ai-test/` in M8 for GitHub Pages.
+- Charts are lazy-loaded (`ResultsCharts.tsx` via `React.lazy`) so Recharts (~120 KB gzip) doesn't
+  slow the first load. Chart colors live in `src/components/chartTheme.ts` (validated reference
+  palette; legends are HTML with swatches, text never in series colors).
+- The calculation runs 300 ms after typing stops (`useDebouncedValue`), so big portfolios never
+  freeze the inputs. Component tests use `findBy…` to wait for results.
 - A fractional share count on a whole-share-only holding is a **warning**, not an error: brokers can
   create fractions (dividend reinvestment, splits). New purchases still respect the whole-share rule.
 - Validation issues have a severity: `error` blocks the calculation, `warning` does not.

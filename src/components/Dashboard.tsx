@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { requiredCurrencies } from '../domain/fx';
 import { analyzePortfolio } from '../domain/portfolio';
 import { validatePortfolio } from '../domain/validation';
+import { calculatePurchases } from '../engine';
 import { usePortfolio } from '../state/usePortfolio';
 import { EmptyState } from './EmptyState';
 import { Footer } from './Footer';
@@ -10,6 +11,8 @@ import { HoldingsSection } from './HoldingsSection';
 import { InvestmentSection } from './InvestmentSection';
 import { OverviewCards } from './OverviewCards';
 import { RatesSection } from './RatesSection';
+import { ResultsSection } from './ResultsSection';
+import { useDebouncedValue } from './useDebouncedValue';
 import { Notice } from './ui';
 
 const loadMessages = {
@@ -17,6 +20,8 @@ const loadMessages = {
     'Your saved data could not be read, so the calculator started fresh. A backup copy was kept in this browser.',
   repaired: 'Some saved entries were invalid and have been removed. Please check your ETFs.',
 } as const;
+
+const CALCULATION_DELAY_MS = 300;
 
 export function Dashboard() {
   const { state, actions, loadStatus, saveFailed } = usePortfolio();
@@ -29,6 +34,13 @@ export function Dashboard() {
     if (focusId) document.getElementById(`holding-${focusId}-ticker`)?.focus();
   }, [focusId]);
   const addHolding = () => setFocusId(actions.addHolding());
+
+  // The calculation waits until typing pauses, so large portfolios never freeze the inputs.
+  const calculated = useDebouncedValue(state, CALCULATION_DELAY_MS);
+  const result = useMemo(
+    () => calculatePurchases(calculated.portfolio, calculated.investment),
+    [calculated],
+  );
 
   const analysis = useMemo(() => analyzePortfolio(portfolio), [portfolio]);
   const issues = useMemo(() => validatePortfolio(portfolio), [portfolio]);
@@ -76,6 +88,12 @@ export function Dashboard() {
               amount={investment}
               baseCurrency={baseCurrency}
               onChange={actions.setInvestment}
+            />
+            <ResultsSection
+              result={result}
+              holdings={calculated.portfolio.holdings}
+              baseCurrency={calculated.portfolio.baseCurrency}
+              updating={calculated !== state}
             />
           </>
         )}
