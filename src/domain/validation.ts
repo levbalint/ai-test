@@ -37,7 +37,7 @@ export function hasErrors(issues: readonly ValidationIssue[]): boolean {
 
 function label(holding: Holding, index: number): string {
   const ticker = holding.ticker.trim();
-  return ticker === '' ? `Holding ${index + 1}` : ticker;
+  return ticker === '' ? `ETF ${index + 1}` : ticker;
 }
 
 function validateHolding(holding: Holding, index: number): ValidationIssue[] {
