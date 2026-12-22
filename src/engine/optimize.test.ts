@@ -114,7 +114,8 @@ describe('optimizeSteps', () => {
     const input: EngineInput = { baseCurrency: 'USD', budgetMinor: 500_000, items };
     const start = performance.now();
     const steps = optimizeSteps(input);
-    expect(performance.now() - start).toBeLessThan(2000);
+    // Generous limit: this guards against runaway searches, not exact speed (CI machines vary).
+    expect(performance.now() - start).toBeLessThan(5000);
     expect(totalCostMinor(input, steps)).toBeLessThanOrEqual(input.budgetMinor);
     // 5,000 over 12 ETFs: nearly all money should be invested.
     expect(input.budgetMinor - totalCostMinor(input, steps)).toBeLessThan(100 * 48);
